@@ -155,3 +155,44 @@ p {
 
 .impact-grid .impact-item:nth-child(odd) { transition-delay: 0.1s; }
 .impact-grid .impact-item:nth-child(even) { transition-delay: 0.2s; }
+
+/* Responsive Typography */
+@media (max-width: 768px) {
+    html {
+        font-size: 14px;
+    }
+
+    h1 {
+        font-size: var(--size-text-3xl);
+    }
+
+    h2 {
+        font-size: var(--size-text-2xl);
+    }
+
+    h3 {
+        font-size: var(--size-text-xl);
+    }
+
+    p {
+        font-size: var(--size-text-base);
+    }
+
+    .container {
+        padding: 0 var(--spacing-sm);
+    }
+
+    .section-padding {
+        padding: var(--spacing-lg) 0;
+    }
+}
+
+@media (max-width: 480px) {
+    html {
+        font-size: 13px;
+    }
+
+    .container {
+        padding: 0 1rem;
+    }
+}

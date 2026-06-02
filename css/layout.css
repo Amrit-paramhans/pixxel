@@ -46,6 +46,36 @@
     justify-self: end;
 }
 
+/* Mobile Menu Toggle */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1001;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background: var(--color-text-main);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+}
+
 .logo {
     font-size: 1.5rem;
     font-weight: 800;
@@ -255,12 +285,83 @@
         grid-template-columns: 1fr;
     }
 
+    /* Show mobile menu toggle */
+    .menu-toggle {
+        display: flex;
+    }
+
+    /* Mobile navigation */
     .nav-links {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1.5rem;
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        border-bottom: 1px solid var(--color-border);
+        box-shadow: var(--shadow-lg);
+        z-index: 999;
+    }
+
+    .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .nav-link {
+        font-size: var(--size-text-lg);
+        padding: 0.75rem 0;
+    }
+
+    .nav .btn {
         display: none;
-        /* Mobile menu to be implemented */
+    }
+
+    .nav-links .btn-mobile {
+        display: inline-flex;
+        width: 100%;
+        text-align: center;
+        margin-top: 1rem;
     }
 
     .footer-content {
         grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .footer-col {
+        text-align: center;
+    }
+
+    .logo {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        height: 70px;
+    }
+
+    .header .container {
+        padding: 0 1rem;
+    }
+
+    .nav-links {
+        top: 70px;
+    }
+
+    .btn {
+        padding: 0.75rem 1.5rem;
+        font-size: var(--size-text-xs);
     }
 }

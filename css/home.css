@@ -1005,3 +1005,224 @@
     z-index: 0;
     opacity: 0.5;
 }
+
+/* Responsive - Tablet */
+@media (max-width: 1024px) {
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: calc(var(--header-height) + 2rem);
+        padding-bottom: 4rem;
+    }
+
+    .hero-content {
+        padding-left: 2rem;
+        padding-right: 2rem;
+        grid-column: 1;
+    }
+
+    #canvas-container {
+        grid-column: 1;
+        height: 400px;
+        order: -1;
+    }
+
+    .moment-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .comparison {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 3rem 2rem;
+    }
+
+    .comparison-divider {
+        width: 80%;
+        height: 2px;
+        margin: 0 auto;
+    }
+
+    .service-grid {
+        gap: 3rem;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+    .hero {
+        padding-top: calc(var(--header-height) + 1rem);
+        padding-bottom: 3rem;
+    }
+
+    .hero-content {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2rem, 6vw, 2.5rem);
+        margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+        font-size: var(--size-text-base);
+        margin-bottom: 2rem;
+    }
+
+    #canvas-container {
+        height: 300px;
+    }
+
+    .trust-line {
+        font-size: var(--size-text-xs);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .moment-grid {
+        gap: 2rem;
+    }
+
+    .problem-list li {
+        padding: 1rem;
+        font-size: var(--size-text-sm);
+    }
+
+    .solution-box {
+        padding: 2.5rem 2rem;
+    }
+
+    .comparison {
+        padding: 2rem 1.5rem;
+    }
+
+    .comparison h3 {
+        font-size: 1.5rem;
+    }
+
+    .impact-grid-3d {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .timeline-card {
+        margin-left: 40px;
+        padding: 1.5rem;
+    }
+
+    .timeline-marker {
+        width: 20px;
+        height: 20px;
+    }
+
+    .timeline-item-modern::before {
+        left: 9px;
+    }
+
+    .timeline-card h4 {
+        font-size: 1.25rem;
+    }
+
+    .timeline-icon {
+        font-size: 2rem;
+        top: 1.5rem;
+        right: 1.5rem;
+    }
+
+    .cta-section {
+        min-height: auto;
+        padding: var(--spacing-lg) 0;
+    }
+
+    .cta-title {
+        font-size: clamp(2rem, 6vw, 2.5rem);
+    }
+
+    .cta-subtitle {
+        font-size: var(--size-text-base);
+        margin-bottom: 2rem;
+    }
+
+    .btn-cta {
+        padding: 1rem 2.5rem;
+        font-size: var(--size-text-lg);
+    }
+
+    .specialty-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .specialty-card {
+        aspect-ratio: 16/9;
+    }
+
+    .features-mini-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .floating-elements {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 1.75rem;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .section-header h2 {
+        font-size: var(--size-text-xl);
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card-image {
+        height: 140px;
+    }
+
+    .problem-list li {
+        padding: 0.875rem;
+        font-size: var(--size-text-xs);
+    }
+
+    .solution-box {
+        padding: 2rem 1.5rem;
+    }
+
+    .solution-box h3 {
+        font-size: var(--size-text-lg);
+    }
+
+    .timeline-card {
+        margin-left: 30px;
+        padding: 1.25rem;
+    }
+
+    .timeline-badge {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.75rem;
+    }
+
+    .timeline-card h4 {
+        font-size: 1.1rem;
+    }
+
+    .btn-cta {
+        padding: 0.875rem 2rem;
+        font-size: var(--size-text-base);
+    }
+}

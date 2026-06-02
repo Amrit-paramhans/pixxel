@@ -240,7 +240,28 @@ document.addEventListener('DOMContentLoaded', () => {
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
         renderer.setSize(width, height);
+        
+        // Adjust camera for mobile
+        if (window.innerWidth <= 768) {
+            camera.position.z = 25;
+            dnaGroup.scale.set(0.7, 0.7, 0.7);
+        } else if (window.innerWidth <= 1024) {
+            camera.position.z = 22;
+            dnaGroup.scale.set(0.8, 0.8, 0.8);
+        } else {
+            camera.position.z = 20;
+            dnaGroup.scale.set(0.9, 0.9, 0.9);
+        }
     });
+    
+    // Initial mobile check
+    if (window.innerWidth <= 768) {
+        camera.position.z = 25;
+        dnaGroup.scale.set(0.7, 0.7, 0.7);
+    } else if (window.innerWidth <= 1024) {
+        camera.position.z = 22;
+        dnaGroup.scale.set(0.8, 0.8, 0.8);
+    }
 
     animate();
 });
